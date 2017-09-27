@@ -1,4 +1,4 @@
-Welcome to the ColonySurvival wiki!
+Welcome to the Colony Survival wiki!
 
 Feel free to add/update guides, collections, other helpful things related to the game here.
 
