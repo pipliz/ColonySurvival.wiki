@@ -61,7 +61,7 @@ The other is in your DLL, any method that has a Modloader.ModCallback, the class
         }
 ```
 The ModLoader.ModCallback has 2 arguments.
-1. The Enum ModLoader.EModCallbackType - This tells the game when to call this method. See The "Colony Survival\gamedata\mods" Help.txt for more information about the callbacks and their parameters.
+1. The Enum [ModLoader.EModCallbackType](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks) - This tells the game when to call this method. See The "Colony Survival\gamedata\mods" Help.txt for more information about the callbacks and their parameters.
 2. The indexed name of the callback. This should include your namespace so you do not interfere with any other mods.
 
 
