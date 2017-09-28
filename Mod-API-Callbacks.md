@@ -2,7 +2,7 @@ These are the callbacks for the colony survival mod API.
 
 * [`OnAssemblyLoaded`](https://github.com/pipliz/ColonySurvival/wiki/OnAssemblyLoaded)
 * [`AfterModsLoaded`](https://github.com/pipliz/ColonySurvival/wiki/OnAssemblyLoaded)
-* [`OnItemTypeRegistered`](https://github.com/pipliz/ColonySurvival/wiki/OnAssemblyLoaded)
+* [`OnItemTypeRegistered`](https://github.com/pipliz/ColonySurvival/wiki/OnItemTypeRegistered)
 * [`OnLateUpdate`](https://github.com/pipliz/ColonySurvival/wiki/OnLateUpdate)
 * [`AfterStartup`](https://github.com/pipliz/ColonySurvival/wiki/AfterStartup)
 * [`AfterSelectedWorld`](https://github.com/pipliz/ColonySurvival/wiki/AfterSelectedWorld)
