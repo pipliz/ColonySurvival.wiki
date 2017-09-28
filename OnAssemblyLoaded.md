@@ -4,7 +4,7 @@ Called after your mod has been loaded into the game.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| path | string | The path parameter will tell the absolute folder URI your mod is in with the DLL lodaded. |
+| path | string | The path parameter will tell the absolute folder URI your mod is in with the DLL loaded. |
 
 ## Example Implementation 
 
