@@ -6,6 +6,7 @@ They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 
 ## API
 * [Mod API Callbacks](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks)
+* [Mod API Attributes](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Attributes)
 
 ## Tutorials
 * [Beginners Guide to Modding](https://github.com/pipliz/ColonySurvival/wiki/Beginners-Guide-to-Modding)
