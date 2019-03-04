@@ -3,7 +3,7 @@
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-|plyer|Players.Player |The player that moved.|
+|player|Players.Player |The player that moved.|
 
 ## Example Implementation 
 
