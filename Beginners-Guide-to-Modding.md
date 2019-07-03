@@ -23,22 +23,19 @@ Once you have the DLL's selected you should see them under the References tree i
 ## Step 4: Making the game Find your mod
 In order for the game to see your mod you need 2 things 1 is the modinfo.json, in there you tell the game what DLL to load in.
 ```JSON
-      {
-        "assemblies": [
-          {
-            "path": "MyModFoobar.dll",
-            "name": "MyModFoobar",
-            "enabled": true,
-	        "compatibleversions": [
-              {
-                "Major": 0,
-                "Minor": 3,
-                "Build": 1
-              }
-              ]
-          }
-        ]
-      }
+[
+   {
+    "dllpath": "Pandaros.Settlers.dll",
+    "name": "Pandaros.Settlers",
+    "namepretty": "Pandaros' Settlers!",
+    "version": "0.8.2.0",
+    "enabled": true,
+    "marksgamemodded": true,
+    "compatibleversions": [
+      "0.7.0"
+    ],
+   }
+]
 ```
 The other is in your DLL, any method that has a Modloader.ModCallback, the class must have the  [ModLoader.ModManager] attribute
 ```c#
