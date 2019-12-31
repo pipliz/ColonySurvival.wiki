@@ -1,5 +1,5 @@
 ## Step 1: Install Visual Studio
-Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will want Visual Studio Community 2017. It's free. Once downloaded install it. Mods require knowledge of C#!
+Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will want Visual Studio Community 2019. It's free. Once downloaded install it. Mods require knowledge of C#!
 
 ## Step 2: Create a Project
 Open Visual Studio. Go to File -> New -> Project.
