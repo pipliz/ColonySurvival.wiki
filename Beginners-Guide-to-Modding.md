@@ -4,7 +4,7 @@ Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will
 ## Step 2: Create a Project
 Open Visual Studio. Go to File -> New -> Project.
 
-Mods for Colony Survival are .Net 4.7.2 DLL's. In the new project screen you want to select the following:
+Mods for Colony Survival are **.Net 4.7.2** DLL's. In the new project screen you want to select the following:
 ![](https://imgur.com/SrKF1kA.png)
 
 ## Step 3: Add the required References
