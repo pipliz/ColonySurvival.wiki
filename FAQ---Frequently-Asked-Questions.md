@@ -2,6 +2,9 @@
 
 This FAQ will answer common questions and help you solve common errors with the game.
 
+- [Invalid Steam Auth Ticket](#invalid-steam-auth-ticket)
+- [Server listed multiple times in Multiplayer Menu](#server-listed-multiple-times-in-multiplayer-menu)
+
 ## Invalid Steam Auth Ticket
 
 ### Issue Description
