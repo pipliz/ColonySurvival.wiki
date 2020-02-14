@@ -11,3 +11,7 @@ They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 ## Tutorials
 * [Beginners Guide to Modding](https://github.com/pipliz/ColonySurvival/wiki/Beginners-Guide-to-Modding)
 * [Your First Mod: Creating a Block](https://github.com/pipliz/ColonySurvival/wiki/Your-First-Mod:-Creating-a-Block)
+
+## Game
+
+* [FAQ](https://github.com/pipliz/ColonySurvival/wiki/FAQ---Frequently-Asked-Questions)
