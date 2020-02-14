@@ -1,6 +1,6 @@
 # FAQ
 
-This FAQ qill answer common questions and help you solve common errors with the game.
+This FAQ will answer common questions and help you solve common errors with the game.
 
 ## Invalid Steam Auth Ticket
 
