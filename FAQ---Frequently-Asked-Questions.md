@@ -2,7 +2,7 @@
 
 This FAQ qill answer common questions and help you solve common errors with the game.
 
-## Invalid Ticket
+## Invalid Steam Auth Ticket
 
 ### Issue Description
 
