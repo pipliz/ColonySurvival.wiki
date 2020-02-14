@@ -41,4 +41,4 @@ You are probably hosting your server locally on the same network. The game find 
 
 ### Solutions
 
-Nothing, this is expected behaviour.
+Leave this as-is, this is expected behaviour.
