@@ -21,7 +21,7 @@ Or your client (UI or logs):
 ### Possible causes
 
 - The Steam account is already playing Colony Survival  
-- - e.g. launched Colony Survival dedicated server through Steam, then launched once more as the client through steam
+- - e.g. launched Colony Survival dedicated server through Steam, then launched once more as the client through Steam
 - The game is a pirated copy
 
 ### Solutions
