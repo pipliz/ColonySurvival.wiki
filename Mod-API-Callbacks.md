@@ -1,4 +1,5 @@
 These are the callbacks for the colony survival mod API.
+https://github.com/pipliz/ColonySurvival/blob/master/gamedata/help/mod_callbacks.md
 
 * [`OnAssemblyLoaded`](https://github.com/pipliz/ColonySurvival/wiki/OnAssemblyLoaded)
 * [`AfterModsLoaded`](https://github.com/pipliz/ColonySurvival/wiki/OnAssemblyLoaded)
