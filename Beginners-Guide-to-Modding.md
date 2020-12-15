@@ -27,12 +27,10 @@ In order for the game to see your mod you need 2 things 1 is the modinfo.json, i
    {
     "dllpath": "Pandaros.Settlers.dll",
     "name": "Pandaros.Settlers",
-    "namepretty": "Pandaros' Settlers!",
     "version": "0.8.2.0",
-    "enabled": true,
     "marksgamemodded": true,
     "compatibleversions": [
-      "0.7.0"
+      "0.8.0"
     ],
    }
 ]
