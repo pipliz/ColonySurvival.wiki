@@ -4,6 +4,10 @@ Feel free to add/update guides, collections, other helpful things related to the
 
 They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 
+# Guides are OUTUDATED
+## Better to ask on Discord MODS channels ( https://discord.gg/rfSh5Q9H )
+
+
 ## API
 * [Mod API Callbacks](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks)
 * [Mod API Attributes](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Attributes)
