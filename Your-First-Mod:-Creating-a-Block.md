@@ -1,3 +1,6 @@
+# This guide is outdated and shouldn't work with the current version of the game
+## Better to ask on Discord MODS channels ( https://discord.gg/rfSh5Q9H )
+
 NOTE: Readers should understand that this mod guide was written by someone who is still learning too, and that there may be (and probably are) other and/or better ways of doing the same things. It is also written to include people such as myself who know c# to some degree and want to try their hand out at modding but who may not necessarily be professional programmers or have training and degrees in the topic. So the more advanced readers will have to filter through a lot of explanations they probably will consider obvious. That being said, I hope this guide is helpful to some of you out there, and I offer it humbly.
 
 PREREQUISITES: A basic level of c# knowledge is recommended and this mod also assumes you have already read and followed the basic ['Beginner's Guide to Modding'](https://github.com/pipliz/ColonySurvival/wiki/Beginners-Guide-to-Modding) tutorial on this wiki. This tutorial is designed to be followed while using Visual Studio as an IDE, however users should be aware that there are other alternatives such as SharpDevelop.
