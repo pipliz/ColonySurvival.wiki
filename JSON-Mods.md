@@ -1,8 +1,6 @@
 The **easiest and fastest** way to create a mod is using [JSON](https://en.wikipedia.org/wiki/JSON)
 
-JSON is a human-understandable and easy way to store data.
-
-JSON files stored data as `"attribute" : value`
+JSON is a human-understandable and easy way to store data which is stored as `"attribute" : value`
 
 Let's see the example of the Berrymeal:
 
