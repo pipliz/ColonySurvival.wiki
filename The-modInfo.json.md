@@ -1,6 +1,4 @@
-The modInfo.json file is the **cornerstone** of the mods.
-
-It is a JSON file that provides basic information about your mod, name, description, (...), and also about the location of the files used by your mod.
+The modInfo.json file is the **cornerstone** of your mod. It is the JSON file that provides basic information about your mod such as name and description, but also about the location of the files used by your mod.
 
 Let's see an example of modInfo.json file from the [Compass mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929749606&searchtext=):
 
