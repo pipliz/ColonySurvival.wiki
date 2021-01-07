@@ -62,6 +62,6 @@ More examples of JSON files that adds types:
 * [Doors](https://github.com/boneidle001/KingsCountry/blob/master/CS%20Mods/doors/gamedata/types.json)
 * [AngryGuards](https://github.com/adrenalynn/AngryGuards/blob/master/types.json)
 
-As discussed earlier, the blocks have textures. In the event that you want to use textures that do not exist in the game, it is necessary to add them through another JSON file (work in progress).
+As discussed earlier, the blocks have textures. In the event that you want to use **textures that do not exist in the game**, it is necessary to add them through another JSON file (work in progress).
 
-In addition, it is possible to rotate some blocks to generate this rotation, it is suggested to use the JSON file of generateBlocks (work in progress).
+In addition, it is possible to **rotate some blocks** to generate this rotation, it is suggested to use the JSON file of generateBlocks (work in progress).
