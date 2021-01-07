@@ -7,7 +7,9 @@ They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 # Guides are OUTUDATED
 ## Better to ask on Discord MODS channels ( https://discord.gg/rfSh5Q9H )
 
-
+## Tutorials (IN PROGRESS)
+* [The modInfo.json](https://github.com/pipliz/ColonySurvival/wiki/The-modInfo.json)
+* [JSON Mods](https://github.com/pipliz/ColonySurvival/wiki/JSON-Mods)
 
 ## Tutorials (oupdated)
 * [Beginners Guide to Modding](https://github.com/pipliz/ColonySurvival/wiki/Beginners-Guide-to-Modding)
