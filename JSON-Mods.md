@@ -26,6 +26,7 @@ JSON files can be used to:
 * BlockJobs (Jobs in a placeable **block**)
 * AreaJobs (Jobs in a placeable **area**)
 * Science (Research)
+* ...
 
 JSON files can **ADD, MODIFY or REMOVE** existing elements depends on the type of JSON file that you want.
 
