@@ -50,4 +50,4 @@ More examples of modInfo.json files:
 * [Doors](https://github.com/boneidle001/KingsCountry/blob/master/CS%20Mods/doors/modInfo.json)
 * [Pandaros.Settlers](https://github.com/JBurlison/Pandaros.Settlers/blob/master/Pandaros.Settlers/Pandaros.Settlers/modInfo.json)
 
-PS: The file location path is **case sensitive**, which means that it is not the same to say that the file is called "Compass.dll" than "compass.dll". Therefore, be careful with capital letters when indicating the location of the files. A**lways use the correct name** taking into account the capital letters otherwise the mod may not work in certain operating systems (Linux).
+PS: The file location path is **case sensitive**, which means that it is not the same to say that the file is called "Compass.dll" than "compass.dll". Therefore, **be careful with capital letters** when indicating the location of the files. **Always use the correct name** taking into account the capital letters otherwise the mod may not work in certain operating systems (Linux).
