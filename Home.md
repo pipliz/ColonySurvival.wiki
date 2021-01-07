@@ -8,13 +8,14 @@ They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 ## Better to ask on Discord MODS channels ( https://discord.gg/rfSh5Q9H )
 
 
-## API
-* [Mod API Callbacks](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks)
-* [Mod API Attributes](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Attributes)
 
-## Tutorials
+## Tutorials (oupdated)
 * [Beginners Guide to Modding](https://github.com/pipliz/ColonySurvival/wiki/Beginners-Guide-to-Modding)
 * [Your First Mod: Creating a Block](https://github.com/pipliz/ColonySurvival/wiki/Your-First-Mod:-Creating-a-Block)
+
+## API (oupdated)
+* [Mod API Callbacks](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks)
+* [Mod API Attributes](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Attributes)
 
 ## Game
 
