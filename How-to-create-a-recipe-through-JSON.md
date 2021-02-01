@@ -69,6 +69,6 @@ If you want to make that the **recipe is unlocked by a research**, you have to a
 ```"isOptional" : true```
 
 More examples of JSON files that adds types:
-* Recipes of the game: [player](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/recipes/crafting.json)& baker
+* Recipes of the game: [player](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/recipes/crafting.json) & [baker](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/recipes/recipes_baking.json)
 * [Doors](https://github.com/boneidle001/KingsCountry/blob/master/CS%20Mods/doors/gamedata/recipes.json) (crafter -> workbench)
 * [AngryGuards](https://github.com/adrenalynn/AngryGuards/blob/master/recipes_crafter.json) (crafter -> workbench)
