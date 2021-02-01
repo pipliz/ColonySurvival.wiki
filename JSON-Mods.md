@@ -13,7 +13,7 @@ Let's see the example of the Berrymeal:
 }
 ```
 
-This **ALL the code** needed to generate the berrymeal type (item) in the game. It's easy, right?
+This is **ALL the code** needed to generate the berrymeal type (item) in the game. It's easy, right?
 
 (The explanation of the meaning of each attribute needed to create a type (item/block) will be explained in a different guide, this is only an example to show how easy is to work with JSON files).
 
