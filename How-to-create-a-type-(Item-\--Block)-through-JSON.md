@@ -1,4 +1,4 @@
-The easiest way to create a type (item / block) is by means of JSON files. Developers decided to use the word "**type**" when referring to blocks and items, so in this guide, we will use the same word.
+The easiest way to create a **type** (item / block) is by means of JSON files. Developers decided to use the word "**type**" when referring to blocks and items, so in this guide, we will use the same word.
 
 The difference between items and blocks is that blocks are placeable and have textures. Therefore, the creation of items and blocks is almost the same.
 
