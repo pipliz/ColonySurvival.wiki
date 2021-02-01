@@ -67,3 +67,8 @@ An extract JSON file used by the [Sign mod](https://steamcommunity.com/sharedfil
 
 If you want to make that the **recipe is unlocked by a research**, you have to add in the JSON recipe:
 ```"isOptional" : true```
+
+More examples of JSON files that adds types:
+* Recipes of the game: [player](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/recipes/crafting.json)& baker
+* [Doors](https://github.com/boneidle001/KingsCountry/blob/master/CS%20Mods/doors/gamedata/recipes.json) (crafter -> workbench)
+* [AngryGuards](https://github.com/adrenalynn/AngryGuards/blob/master/recipes_crafter.json) (crafter -> workbench)
