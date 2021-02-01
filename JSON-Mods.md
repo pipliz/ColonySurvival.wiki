@@ -29,4 +29,4 @@ JSON files can be used to:
 
 JSON files can **ADD, MODIFY or REMOVE** existing elements depends on the type of JSON file that you want.
 
-JSON files are user-friendly and time-saving, but due to their simplicity they have some restrictions and cannot be used for everything, for example, you cannot create new interfaces, or add specific behavior to a block such as spreading through the world like water. For these cases, it is necessary to program code, which will be discussed in other guides.
+JSON files are user-friendly and time-saving, but due to their simplicity they have some restrictions and cannot be used for everything, for example, you cannot create new interfaces, or add specific behavior to a block such as spreading through the world like water. For these cases, it is necessary to program code, which will be discussed in the advanced section guides.
