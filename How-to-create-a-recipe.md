@@ -1,60 +1,69 @@
-To add a recipe by JSON you need to do two things:
-1. Create a json file where you will store the recipes. 
-2. Modify the modInfo.json **of your mod** to say where the game have to look for the recipes.
+The easiest way to create a recipe is by means of JSON files
 
-### Example of a Recipe by JSON:
-```json
+There are two types of recipes: player recipe & NPC recipe
+The player's recipe is a recipe that the player can make (in the stockpile menu), while the NPC's recipe is the one that a colonist can make (in a job).
+
+**Before creating a type** you need a [modInfo.json](https://github.com/pipliz/ColonySurvival/wiki/The-modInfo.json) file that indicates the information of your mod and the location of the JSON file in which you are creating the types. Without the modInfo.json file the mod will not work.
+
+In the modInfo.json file it is necessary to indicate in the "jsonFiles" key the location of this JSON file, which will be of type addNewTypes.
+
+Example of modInfo.json file from the [Sign mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929738051&searchtext=):
+
+```
 [
 	{
-		"name" : "pipliz.baker.bread",
-		"requires" : [
-			{"amount":5,"type":"flour"},
-			{"type":"firewood"}
-		],
-		"results" : [
-			{"amount":2,"type":"bread"}
+		"name": "Sign",
+		"version": "0.1.1.3",
+		"enableddefault": true,
+		"description": "The player will able to place signs with text.",
+		"dllpath": "Sign.dll",
+		"compatibleversions":
+			[
+				"0.8.0"
+			],
+		"jsonFiles" : [
+			{
+				"fileType" : "addOrReplacePlayerRecipes",
+				"relativePath" : "./autoload/player_recipes.json",
+				"index" : -1000000,
+			},
+			{
+				"fileType" : "addOrReplaceNPCRecipes",
+				"relativePath" : "./autoload/npc_recipes.json",
+				"index" : -1000000,
+				"limitsUIMapping" : [
+					"workbench"
+				],
+				"npcType" : "pipliz.crafter"
+	}
 		]
 	}
 ]
 ```
-This recipe by JSON is currently [running](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/mods/Pipliz/BaseGame/recipes_baking.json) on Colony Survival
+
+This modInfo.json file indicates that the JSON file used to create the **player's recipe** is located in "./autoload/recipes.json"
+
+The file also indicates that the JSON file used to create the **npc's recipe** (in this case for the **pipliz.crafter** npc and that is showed when the player interacts with the **workbench** type) is located in "./autoload/npc_recipes.json"
 
 
-This is the recipe of the bread. A baker use 5 flours and 1 firewood to make 2 breads.
-
-If you want to make that the **recipe is unlocked by a research**, you have to add in the JSON recipe:
-```"isOptional" : true```
-
-### Example of adding a json file with recipes to modInfo.json:
+An extract JSON file used by the [Sign mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929738051&searchtext=) to add the Sign recipe to the player is shown below:
 ```json
 [
 	{
-		"compatibleversions" : [
-			"0.6.1"
+		"defaultLimit" : 0,
+		"defaultPriority" : -100,
+		"name" : "Khanx.player.Sign",
+		"requires" : [
+			{"amount":2,"type":"planks"},
+			{"type":"coppertools"},
+			{"amount":3,"type":"coppernails"}
 		],
-		"dllpath" : "BaseGame/BaseGame.dll",
-		"enabled" : true,
-		"jsonFiles" : [
-			{
-				"fileType" : "addOrReplaceNPCRecipe", 
-				"npcType" : "pipliz.baker",
-				"relativePath" : "BaseGame/recipes_baking.json"
-			}
-		],
-		"name" : "pipliz.basegame",
-		"version" : "0.6.0"
+		"results" : [
+			{"type":"Khanx.Sign"}
+		]
 	}
 ]
 ```
-This modInfo.json is currently [running](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/mods/Pipliz/modInfo.json) on Colony Survival
 
-## Important part of the modInfo.json:
-```
-"jsonFiles" : [
-{
-	"fileType" : "addOrReplaceNPCRecipes",  <- Type of JSON you can use "addOrReplacePlayerRecipes" instead
-	"npcType" : "pipliz.baker", <- Job which will add the recipe (don't use with "addOrReplacePlayerRecipes")
-	"relativePath" : "BaseGame/recipes_baking.json" <- Location of the file with the recipes
-}
-```
-
+If you want to make that the **recipe is unlocked by a research**, you have to add in the JSON recipe:
+```"isOptional" : true```
