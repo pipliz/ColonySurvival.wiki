@@ -46,7 +46,7 @@ This modInfo.json file indicates that the JSON file used to create the **player'
 The file also indicates that the JSON file used to create the **npc's recipe** (in this case for the **pipliz.crafter** npc and that is showed when the player interacts with the **workbench** type) is located in "./autoload/npc_recipes.json"
 
 
-An extract JSON file used by the [Sign mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929738051&searchtext=) to add the Sign recipe to the player is shown below:
+An extract JSON file used by the [Sign mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929738051&searchtext=) to add the Sign recipe to the player is shown below (npc's recipe file is the same):
 ```json
 [
 	{
