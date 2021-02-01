@@ -35,7 +35,7 @@ This modInfo.json file indicates that the JSON file used to create the types is 
 
 The keys used by JSON file that adds type are [here](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/help/types.txt)
 
-An extract JSON file used by the [Sign mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929738051&searchtext=) to add the Sign is shown below:
+An extract JSON file used by the [Sign mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1929738051&searchtext=) to add the Sign type (block) is shown below:
 
 ```
 {
