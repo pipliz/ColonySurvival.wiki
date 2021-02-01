@@ -18,7 +18,7 @@ This **ALL the code** needed to generate the berrymeal type (item) in the game. 
 (The explanation of the meaning of each attribute needed to create a type (item/block) will be explained in a different guide, this is only an example to show how easy is to work with JSON files).
 
 JSON files can be used to:
-* [Types (either items or blocks)](https://github.com/pipliz/ColonySurvival/wiki/How-to-create-a-type-(Item---Block)-through-JSON)
+* [Types (either items or blocks)](https://github.com/pipliz/ColonySurvival/wiki/How-to-create-a-type-(Item-%5C--Block)-through-JSON)
 * Textures
 * Recipes
 * BlockJobs (Jobs in a placeable **block**)
