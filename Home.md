@@ -6,7 +6,7 @@ They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 
 ## Better to ask on Discord MODS channels ( https://discord.gg/TzmPUt4B )
 
-## Basic (JSON) tutorials (IN PROGRESS)
+## Basic (JSON) tutorials (updated)
 * [JSON Mods](https://github.com/pipliz/ColonySurvival/wiki/JSON-Mods)
 * [The modInfo.json](https://github.com/pipliz/ColonySurvival/wiki/The-modInfo.json)
 * [How to create a type (Item \ Block) through JSON](https://github.com/pipliz/ColonySurvival/wiki/How-to-create-a-type-(Item-%5C--Block)-through-JSON)
