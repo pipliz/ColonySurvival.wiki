@@ -1,3 +1,5 @@
+Before starting to create mods it is recommended to have previous experience in programming.
+
 ## Step 1: Install Visual Studio
 Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will want Visual Studio **Community** 2019 / 2022. It's free.
 
