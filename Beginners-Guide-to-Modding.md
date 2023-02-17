@@ -17,6 +17,7 @@ Right click on References and select Add Reference...
 In the new windows select Browse... (bottom right)
 
 Navigate to the game folder in which the dll of the game are located:
+
 `...\Steam\steamapps\common\Colony Survival\colonyserver_Data\Managed`
 
 Add the following DLL:
