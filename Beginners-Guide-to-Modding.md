@@ -1,66 +1,54 @@
 ## Step 1: Install Visual Studio
 Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will want Visual Studio **Community** 2019 / 2022. It's free.
 
-When installing select the option of _Desktop Development in .NET_
-
-Once downloaded install it. Mods require knowledge of C#!
+When installing select the option of _Desktop Development in .NET_ (or similar, if you have questions, ask on the discord)
 
 ## Step 2: Create a Project
-Open Visual Studio. Go to File -> New -> Project.
+Create a new project with the template of **Class Library (.NET Framework)** and the Framework of **.NET Framework 4.8** (It can be lesser)
 
-Mods for Colony Survival are **.Net 4.8** DLL's. In the new project screen you want to select the following:
-![](https://imgur.com/SrKF1kA.png)
+https://user-images.githubusercontent.com/2260108/219678957-a15a3784-8a2c-4a91-a032-77d32706a4d8.mp4
 
 ## Step 3: Add the required References
-you will need to Right click on your project, select Add -> References.
 
-![](https://cdn.discordapp.com/attachments/345214873082527756/362361172604878849/unknown.png)
+Right click on References and select Add Reference...
 
-You can find the required DLL's Here:
+![Add Reference](https://user-images.githubusercontent.com/2260108/219679733-ff732e0d-b1c1-4654-a9b3-5aa011cd145f.png)
 
-![](https://cdn.discordapp.com/attachments/345214873082527756/362356976572956672/unknown.png)
+In the new windows select Browse... (bottom right)
 
-Once you have the DLL's selected you should see them under the References tree in your project.
+Navigate to the game folder in which the dll of the game are located:
+`...\Steam\steamapps\common\Colony Survival\colonyserver_Data\Managed`
 
-![](https://media.discordapp.net/attachments/345214873082527756/362357160203649025/unknown.png?width=140&height=300)
+Add the following DLL:
+- Assembly-CSharp.dll
+- UnityEngine.dll
 
-## Step 4: Making the game Find your mod
-In order for the game to see your mod you need 2 things 1 is the modinfo.json, in there you tell the game what DLL to load in.
-```JSON
+## Step 4: Type your code
+
+Type your code (other tutorial) and compile
+
+The result of this step is a .dll file
+
+## Step 5: Add your DLL to your mod
+
+In order to your mod to detect your dll file you need to modify the modInfo.json of your mod and indicate the location of your dll with the dllpath key.
+
+For Example:
+```
 [
-   {
-    "dllpath": "Pandaros.Settlers.dll",
-    "name": "Pandaros.Settlers",
-    "version": "0.8.2.0",
-    "marksgamemodded": true,
-    "compatibleversions": [
-      "0.8.0"
-    ],
-   }
+	{
+		"name": "TunnelDigger",
+		"version": "0.1.0.5",
+		"description" : "The tunnel digger is a new type of digger that allow you to make tunnels without selecting both corners.",
+		"enableddefault" : true,
+		"dllpath": "TunnelDigger.dll",
+		"compatibleversions":
+			[
+				"0.9.0"
+			]
+	}
 ]
 ```
-The other is in your DLL, any method that has a Modloader.ModCallback, the class must have the  [ModLoader.ModManager] attribute
-```c#
-    [ModLoader.ModManager]
-    public static class GameLoader
-    {
-        public static string ICON_FOLDER_PANDA_REL = @"gamedata\mods\Pandaros\settlers\icons";
-        public static string LOCALIZATION_FOLDER_PANDA = @"gamedata\mods\Pandaros\settlers\localization";
-        public static string MOD_FOLDER = @"gamedata\mods\Pandaros\settlers";
 
-        public const string NAMESPACE = "Pandaros.Settlers";
-
-        [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, NAMESPACE + ".OnAssemblyLoaded")]
-        public static void OnAssemblyLoaded(string path)
-        {
-            MOD_FOLDER = Path.GetDirectoryName(path);
-            PandaLogger.Log("Found mod in {0}", MOD_FOLDER);
-            LOCALIZATION_FOLDER_PANDA = Path.Combine(MOD_FOLDER, "localization");
-            ICON_FOLDER_PANDA_REL = Path.Combine(MOD_FOLDER, "icons");
-        }
-```
-The ModLoader.ModCallback has 2 arguments.
-1. The Enum [ModLoader.EModCallbackType](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks) - This tells the game when to call this method. See The "Colony Survival\gamedata\mods" Help.txt for more information about the callbacks and their parameters.
-2. The indexed name of the callback. This should include your namespace so you do not interfere with any other mods.
 
 
