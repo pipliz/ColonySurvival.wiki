@@ -39,7 +39,7 @@ For Example:
 	{
 		"name": "TunnelDigger",
 		"version": "0.1.0.5",
-		"description" : "The tunnel digger is a new type of digger that allow you to make tunnels without selecting both corners.",
+		"description" : "New type of digger.",
 		"enableddefault" : true,
 		"dllpath": "TunnelDigger.dll",
 		"compatibleversions":
