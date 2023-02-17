@@ -1,10 +1,14 @@
 ## Step 1: Install Visual Studio
-Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will want Visual Studio Community 2019. It's free. Once downloaded install it. Mods require knowledge of C#!
+Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will want Visual Studio **Community** 2019 / 2022. It's free.
+
+When installing select the option of _Desktop Development in .NET_
+
+Once downloaded install it. Mods require knowledge of C#!
 
 ## Step 2: Create a Project
 Open Visual Studio. Go to File -> New -> Project.
 
-Mods for Colony Survival are **.Net 4.7.2** DLL's. In the new project screen you want to select the following:
+Mods for Colony Survival are **.Net 4.8** DLL's. In the new project screen you want to select the following:
 ![](https://imgur.com/SrKF1kA.png)
 
 ## Step 3: Add the required References
