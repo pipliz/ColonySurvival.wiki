@@ -24,6 +24,8 @@ Add the following DLL:
 - Assembly-CSharp.dll
 - UnityEngine.dll
 
+Note: Depending on what your mod makes you need more dll files, VS will tell you when you need to add more.
+
 ## Step 4: Type your code
 
 Type your code (other tutorial) and compile
