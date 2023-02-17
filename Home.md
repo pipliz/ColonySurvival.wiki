@@ -20,7 +20,6 @@ They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 * [Your First Mod: Creating a Block](https://github.com/pipliz/ColonySurvival/wiki/Your-First-Mod:-Creating-a-Block)
 
 ## API (outdated)
-* [Mod API Callbacks](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Callbacks)
 * [Mod API Attributes](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Attributes)
 
 ## Game
