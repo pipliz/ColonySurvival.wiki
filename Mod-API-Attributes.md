@@ -29,7 +29,7 @@ The ModCallbackDependsOn attribute will ensure the decorated method is called **
 ```
 
 ## ModCallbackProvidesFor
-The ModCallbackDependsOn attribute will ensure the decorated method is called **BEFORE* *the input identifier.
+The ModCallbackProvidesFor attribute will ensure the decorated method is called **BEFORE* *the input identifier.
 
 #### Example:
 ```C#
