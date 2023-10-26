@@ -6,19 +6,19 @@ It is recommended to use Visual Studio (Windows & Mac, free) or Rider (Windows, 
 - Visual Studio at https://www.visualstudio.com/downloads
 - Rider at https://www.jetbrains.com/rider
 
-# Creating a new Project
+## Creating a new Project
 
-## Visual Studio
+### Visual Studio
 
 STUB install guide here
 
-## Rider
+### Rider
 
 ![image](https://github.com/pipliz/ColonySurvival/assets/24603524/4ee365ef-6475-4bc6-a281-a1325f92b703)
 
 Go to `New Solution` -> Select `Class Library` in the `.Net/.Net Core` category -> Make sure you target `netstandard 2.0/2.1`
 
-# Project Setup
+## Project Setup
 
 Add `Assembly-CSharp.dll` inside `colonyserver_Data` as a dependency, make sure to disable any copying functionality to the dependency as you should not redistribute the game's assembly.
 
