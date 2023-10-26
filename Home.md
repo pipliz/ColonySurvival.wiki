@@ -4,7 +4,7 @@ Feel free to add/update guides, collections, other helpful things related to the
 
 They're not 'officially' endorsed by Pipliz, but nevertheless likely helpful.
 
-## Better to ask on Discord MODS channels ( https://discord.gg/TzmPUt4B )
+**Better to ask on Discord MODS channels ( https://discord.gg/TzmPUt4B )**
 
 ## Basic (JSON) tutorials
 * [JSON Mods](https://github.com/pipliz/ColonySurvival/wiki/JSON-Mods)
