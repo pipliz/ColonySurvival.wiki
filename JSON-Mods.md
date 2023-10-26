@@ -4,7 +4,7 @@ JSON is a human-understandable and easy way to store data which is stored as `"a
 
 Let's see the example of the Berrymeal:
 
-```
+```jsonc
 "berrymeal" : {
 	"categories" : ["food", "edible", "meal"],
 	"colonyPointsMeal" : 10,
