@@ -11,18 +11,21 @@ PREREQUISITES: A basic level of c# knowledge is recommended and this mod also as
 
 Let's assume that so far we have just completed the Beginner's Guide to Modding tutorial and have created a new mod called 'MyMod'. Assuming we did nothing beyond that we would now be left with a modinfo.json file, and a Class1.cs file which will look something like this:
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
+```cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
-    namespace MyMod
+namespace MyMod
+{
+    public class Class1
     {
-        public class Class1
-        {
-        }
+        // stuff here
     }
+}
 
+```
 
 Let's right click on 'Class1.cs' in the solution explorer and rename that to something more useful. Such as 'Main' to signify it as the main entry point of code execution for our mod. Visual Studio will at this point also ask us if we want to rename all other references to 'Class1' and we'll say yes.
 
@@ -32,19 +35,21 @@ Also, since the purpose of this class is to contain methods which the modloader 
 
 So we now have one .cs file called 'Main.cs' which looks something like this:
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
+```cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
-    namespace MyMods.ThisMod
+namespace MyMods.ThisMod
+{
+    public static class Main
     {
-        public static class Main
-        {
-        
-        }
+        // stuff here
     }
+}
 
+```
 ## MAKING A BLOCK
 
 We're making progress, but of course whatever code we put in class Main will never be executed unless we make use of a callback. Callbacks are really c# attributes which tell the game's modloader to execute certain portions of code at certain times. Users new to c# may want to brush up on [attributes](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/attributes/). Their use as it applies to Colony Survival mods is covered [here](https://github.com/pipliz/ColonySurvival/wiki/Mod-API-Attributes).
@@ -62,10 +67,14 @@ Since the Dictionary class is part of the c# language I won't go into it here, b
 
 Here, finally, is where we'll add a proper callback. Just before the declaration of our new method, we'll add another couple attributes:
 
-    [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes, "MyMods.ThisMod.AfterAddingBaseTypes")]
+```cs
+[ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes, "MyMods.ThisMod.AfterAddingBaseTypes")]
+```
 And
 
-    ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")
+```cs
+ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")
+```
 
 By using both a ModCallback and ModCallbackDependsOn attribute we can make sure that the code is going to run precisely when we want it to in game execution, and also that other tasks which need to get done ahead of us are done.
 
@@ -75,19 +84,25 @@ Now the next bit of code could use some explanation for those who have not dealt
 
 Colony Survival already provides all the classes you'll need to work with JSON files and data, so to start let's include the namespace of those classes for the benefit of less typing. Add the statement 
 
-    using Pipliz.JSON;
+```cs
+using Pipliz.JSON;
+```
 
 to the top of your Main.cs file.
 
 To create our block the first thing we're going to do is create a new, empty JSON node. We'll call it 'MyBlock'. The line of code will look like this:
 
-    JSONNode MyBlockJSON = new JSONNode();
+```cs
+JSONNode MyBlockJSON = new JSONNode();
+```
 
 Now that we've got our block, let's fill in some of it's data using the setAs() method of the node object.
 
-    MyBlockJSON.SetAs("isPlaceable", true);
-    MyBlockJSON.SetAs("isSolid", true);
-    MyBlockJSON.SetAs("sideall", "planks");
+```cs
+MyBlockJSON.SetAs("isPlaceable", true);
+MyBlockJSON.SetAs("isSolid", true);
+MyBlockJSON.SetAs("sideall", "planks");
+```
 
 As is most likely clear, we're just setting a series of name-value pairs at this point to outline the block's properties. 'isPlaceable' and 'isSolid' being set to true will allow the user to place our block in the world but will not allow them to walk through it. 'sideall' however needs further explanation because it refers to a texture. Since we haven't added a new texture for our block yet, I used the already existing texture 'planks'. Obviously, we'll want to change this.
 
@@ -106,64 +121,70 @@ Create a static string member for the Main class called 'MODPATH', an initial va
 
 Within the OnAssemblyLoaded callback, let's set that variable using the following line of code:
 
-    MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
+```cs
+MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
+```
 
-Notice that we used the GetDirectoryName() and Replace() methods to format the path string in a way that the game will like when we use it down the road.
+Notice that we used the `GetDirectoryName()` and `Replace()` methods to format the path string in a way that the game will like when we use it down the road.
 
-Now let's finally add that line to our afterAddingBaseTypes() method that associates the image file as the icon for our block:
+Now let's finally add that line to our `afterAddingBaseTypes()` method that associates the image file as the icon for our block:
 
-    MyBlockJSON.SetAs("icon", MODPATH + "/icons/MyBlock.png");
+```
+MyBlockJSON.SetAs("icon", MODPATH + "/icons/MyBlock.png");
+```
 
 Now, our code should look something like this:
 
-    using Pipliz.JSON;
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
+```cs
+using Pipliz.JSON;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
-    namespace MyMods.ThisMod
+namespace MyMods.ThisMod
+{
+    /// <summary>
+    /// Execution entry points for our mod.
+    /// </summary>
+    [ModLoader.ModManager]
+    public static class Main
     {
+        // Location of MOD .DLL file at runtime.
+        public static string MODPATH;
+
+        // BLOCKS
+        public static ItemTypesServer.ItemTypeRaw MyBlock;
+
         /// <summary>
-        /// Execution entry points for our mod.
+        /// OnAssemblyLoaded callback entrypoint. Used for mod configuration / setup.
         /// </summary>
-        [ModLoader.ModManager]
-        public static class Main
+        /// <param name="path">The starting point of our mod file structure.</param>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
+        public static void OnAssemblyLoaded(string path)
         {
-            // Location of MOD .DLL file at runtime.
-            public static string MODPATH;
+            // Get a nicely formatted version of our mod directory.
+            MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
+        }
 
-            // BLOCKS
-            public static ItemTypesServer.ItemTypeRaw MyBlock;
-
-            /// <summary>
-            /// OnAssemblyLoaded callback entrypoint. Used for mod configuration / setup.
-            /// </summary>
-            /// <param name="path">The starting point of our mod file structure.</param>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
-            public static void OnAssemblyLoaded(string path)
-            {
-                // Get a nicely formatted version of our mod directory.
-                MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
-            }
-
-            /// <summary>
-            /// afterAddingBaseTypes callback. Used for adding blocks.
-            /// </summary>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes, "MyMods.ThisMod.AfterAddingBaseTypes")]
-            [ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")]
-            public static void afterAddingBaseTypes (Dictionary<string, ItemTypesServer.ItemTypeRaw> items)
-            {
-                // Create a node to store our block's data.
-                JSONNode MyBlockJSON = new JSONNode();
-                // Fill in some data.
-                MyBlockJSON.SetAs("isPlaceable", true);
-                MyBlockJSON.SetAs("isSolid", true);
-                MyBlockJSON.SetAs("sideall", "planks");
-                MyBlockJSON.SetAs("icon", MODPATH + "/icons/MyBlock.png");
-            }
+        /// <summary>
+        /// afterAddingBaseTypes callback. Used for adding blocks.
+        /// </summary>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes, "MyMods.ThisMod.AfterAddingBaseTypes")]
+        [ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")]
+        public static void afterAddingBaseTypes (Dictionary<string, ItemTypesServer.ItemTypeRaw> items)
+        {
+            // Create a node to store our block's data.
+            JSONNode MyBlockJSON = new JSONNode();
+            // Fill in some data.
+            MyBlockJSON.SetAs("isPlaceable", true);
+            MyBlockJSON.SetAs("isSolid", true);
+            MyBlockJSON.SetAs("sideall", "planks");
+            MyBlockJSON.SetAs("icon", MODPATH + "/icons/MyBlock.png");
         }
     }
+}
+```
 
 ## TEXTURES
 
@@ -181,225 +202,248 @@ As mentioned above, our block still does not have a texture, so let's make one. 
 
 Before we add the line of code that will do that, we must again add another method & callback. 'afterSelectedWorld' this time, which will accept no parameters. It will however have an additional attribute:
 
-    ModLoader.ModCallbackProvidesFor("pipliz.server.registertexturemappingtextures")
+```cs
+ModLoader.ModCallbackProvidesFor("pipliz.server.registertexturemappingtextures")
+```
 
 We'll then add some additional code to our new method:
 
-    // (Create a new textureMapping object.)
-    ItemTypesServer.TextureMapping MyBlockTexture = new ItemTypesServer.TextureMapping(new JSONNode());
-    // (Store the path of the texture to our JSON node.)
-    MyBlockTexture.AlbedoPath = MODPATH + "/textures/MyBlockAlbedo.png";
-    // (Associate the block with the texture we just stored.)
-    ItemTypesServer.SetTextureMapping("MyMods.ThisMod.MyBlockTexture", MyBlockTexture);
+```cs
+// (Create a new textureMapping object.)
+ItemTypesServer.TextureMapping MyBlockTexture = new ItemTypesServer.TextureMapping(new JSONNode());
+// (Store the path of the texture to our JSON node.)
+MyBlockTexture.AlbedoPath = MODPATH + "/textures/MyBlockAlbedo.png";
+// (Associate the block with the texture we just stored.)
+ItemTypesServer.SetTextureMapping("MyMods.ThisMod.MyBlockTexture", MyBlockTexture);
+```
 
 Lastly, let's modify the line in the afterAddingBaseTypes() method that associates a texture with our block:
 
-    MyBlockJSON.SetAs("sideall", "planks");
+```cs
+MyBlockJSON.SetAs("sideall", "planks");
+```
 
 Becomes:
 
-    MyBlockJSON.SetAs("sideall", "MyMods.ThisMod.MyBlockTexture");
+```cs
+MyBlockJSON.SetAs("sideall", "MyMods.ThisMod.MyBlockTexture");
+```
 
 So, now that all is said and done, our Main.cs should look something like this:
 
-    using Pipliz.JSON;
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
+```cs
 
-    namespace MyMods.ThisMod
+using Pipliz.JSON;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace MyMods.ThisMod
+{
+    /// <summary>
+    /// Execution entry points for our mod.
+    /// </summary>
+    [ModLoader.ModManager]
+    public static class Main
     {
+        // Location of MOD .DLL file at runtime.
+        public static string MODPATH;
+
+        // BLOCKS
+        public static ItemTypesServer.ItemTypeRaw MyBlock;
+
         /// <summary>
-        /// Execution entry points for our mod.
+        /// OnAssemblyLoaded callback entrypoint. Used for mod configuration / setup.
         /// </summary>
-        [ModLoader.ModManager]
-        public static class Main
+        /// <param name="path">The starting point of our mod file structure.</param>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
+        public static void OnAssemblyLoaded(string path)
         {
-            // Location of MOD .DLL file at runtime.
-            public static string MODPATH;
+            // Get a nicely formatted version of our mod directory.
+            MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
+        }
 
-            // BLOCKS
-            public static ItemTypesServer.ItemTypeRaw MyBlock;
+        /// <summary>
+        /// afterAddingBaseTypes callback. Used for adding blocks.
+        /// </summary>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes, "MyMods.ThisMod.AfterAddingBaseTypes")]
+        [ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")]
+        public static void afterAddingBaseTypes (Dictionary<string, ItemTypesServer.ItemTypeRaw> items)
+        {
+            // Create a node to store our block's data.
+            JSONNode MyBlock = new JSONNode();
+            // Fill in some data.
+            MyBlock.SetAs("isPlaceable", true);
+            MyBlock.SetAs("isSolid", true);
+            MyBlock.SetAs("sideall", "planks");
+            MyBlock.SetAs("icon", MODPATH + "/icons/MyBlock.png");
+            MyBlock.SetAs("sideall", "MyMods.ThisMod.MyBlockTexture");
+        }
 
-            /// <summary>
-            /// OnAssemblyLoaded callback entrypoint. Used for mod configuration / setup.
-            /// </summary>
-            /// <param name="path">The starting point of our mod file structure.</param>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
-            public static void OnAssemblyLoaded(string path)
-            {
-                // Get a nicely formatted version of our mod directory.
-                MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
-            }
-
-            /// <summary>
-            /// afterAddingBaseTypes callback. Used for adding blocks.
-            /// </summary>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes, "MyMods.ThisMod.AfterAddingBaseTypes")]
-            [ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")]
-            public static void afterAddingBaseTypes (Dictionary<string, ItemTypesServer.ItemTypeRaw> items)
-            {
-                // Create a node to store our block's data.
-                JSONNode MyBlock = new JSONNode();
-                // Fill in some data.
-                MyBlock.SetAs("isPlaceable", true);
-                MyBlock.SetAs("isSolid", true);
-                MyBlock.SetAs("sideall", "planks");
-                MyBlock.SetAs("icon", MODPATH + "/icons/MyBlock.png");
-                MyBlock.SetAs("sideall", "MyMods.ThisMod.MyBlockTexture");
-            }
-
-            /// <summary>
-            /// AfterSelectedWorld callback entry point. Used for adding textures.
-            /// </summary>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterSelectedWorld, "MyMods.ThisMod.afterSelectedWorld"),
-                ModLoader.ModCallbackProvidesFor("pipliz.server.registertexturemappingtextures")]
-            public static void afterSelectedWorld()
-            {
-                // (Create a new textureMapping object.)
-                ItemTypesServer.TextureMapping MyBlockTexture = new ItemTypesServer.TextureMapping(new JSONNode());
-                // (Store the path of the texture to our JSON node.)
-                MyBlockTexture.AlbedoPath = MODPATH + "/textures/MyBlockAlbedo.png";
-                // (Associate the block with the texture we just stored.)
-                ItemTypesServer.SetTextureMapping("MyMods.ThisMod.MyBlockTexture", MyBlockTexture);
-            }
+        /// <summary>
+        /// AfterSelectedWorld callback entry point. Used for adding textures.
+        /// </summary>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterSelectedWorld, "MyMods.ThisMod.afterSelectedWorld"),
+            ModLoader.ModCallbackProvidesFor("pipliz.server.registertexturemappingtextures")]
+        public static void afterSelectedWorld()
+        {
+            // (Create a new textureMapping object.)
+            ItemTypesServer.TextureMapping MyBlockTexture = new ItemTypesServer.TextureMapping(new JSONNode());
+            // (Store the path of the texture to our JSON node.)
+            MyBlockTexture.AlbedoPath = MODPATH + "/textures/MyBlockAlbedo.png";
+            // (Associate the block with the texture we just stored.)
+            ItemTypesServer.SetTextureMapping("MyMods.ThisMod.MyBlockTexture", MyBlockTexture);
         }
     }
+}
+```
 
 ## PUTTING IT TOGETHER
 
-So, now there's a few last bits of code to add. Remember that Dictionary object we were given in afterAddingBaseTypes(), and the 'ItemTypeRaw' object we created but never used? Well, now we'll use them both to register our block in that same afterAddingBaseTypes() method by creating a raw item, giving it the data we've assembled, and registering it like so:
+So, now there's a few last bits of code to add. Remember that Dictionary object we were given in `afterAddingBaseTypes()`, and the `ItemTypeRaw` object we created but never used? Well, now we'll use them both to register our block in that same `afterAddingBaseTypes()` method by creating a raw item, giving it the data we've assembled, and registering it like so:
 
-    // Assemble
-    MyBlock = new ItemTypesServer.ItemTypeRaw("MyMods.ThisMod.MyBlock", MyBlockJSON);
-    // Register
-    items.Add("MyMods.ThisMod.MyBlock", MyBlock);
+```cs
+ // Assemble
+ MyBlock = new ItemTypesServer.ItemTypeRaw("MyMods.ThisMod.MyBlock", MyBlockJSON);
+ // Register
+ items.Add("MyMods.ThisMod.MyBlock", MyBlock);
+```
 
 Now all of this effort will give us a block, yes, but no way for the user to craft it.
 
 ## RECIPES & MORE
 
-If you guessed we were going to be adding another method & callback, you nailed it. This time we'll be using the callback 'AfterItemTypesDefined', and adding several lines of code like so:
+If you guessed we were going to be adding another method & callback, you nailed it. This time we'll be using the callback `AfterItemTypesDefined`, and adding several lines of code like so:
 
-    /// <summary>
-    /// The afterItemType callback entrypoint. Used for registering jobs and recipes.
-    /// </summary>
-    [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterItemTypesDefined, "MyMods.ThisMod.AfterItemTypesDefined"),
-        ModLoader.ModCallbackProvidesFor("pipliz.apiprovider.jobs.resolvetypes")]
-    public static void AfterItemTypesDefined()
-    {
-         // Create a couple wooden planks 
-         InventoryItem MyBlockRequirements = new InventoryItem(BlockTypes.Builtin.BuiltinBlocks.Planks, 2);
-         // Create a recipe
-         Recipe MyBlockRecipe = new Recipe("MyMods.ThisMod.MyBlock", MyBlockRequirements, new InventoryItem(MyBlock.ItemIndex, 1), 100);
-         // Register the recipe
-         RecipeStorage.AddDefaultLimitTypeRecipe("MyMods.ThisMod.MyBlock", MyBlockRecipe);
-         // Make it craftable by the user
-         RecipePlayer.AddDefaultRecipe(MyBlockRecipe);
-    }
+```cs
+/// <summary>
+/// The afterItemType callback entrypoint. Used for registering jobs and recipes.
+/// </summary>
+[ModLoader.ModCallback(ModLoader.EModCallbackType.AfterItemTypesDefined, "MyMods.ThisMod.AfterItemTypesDefined"),
+    ModLoader.ModCallbackProvidesFor("pipliz.apiprovider.jobs.resolvetypes")]
+public static void AfterItemTypesDefined()
+{
+     // Create a couple wooden planks 
+     InventoryItem MyBlockRequirements = new InventoryItem(BlockTypes.Builtin.BuiltinBlocks.Planks, 2);
+     // Create a recipe
+     Recipe MyBlockRecipe = new Recipe("MyMods.ThisMod.MyBlock", MyBlockRequirements, new InventoryItem(MyBlock.ItemIndex, 1), 100);
+     // Register the recipe
+     RecipeStorage.AddDefaultLimitTypeRecipe("MyMods.ThisMod.MyBlock", MyBlockRecipe);
+     // Make it craftable by the user
+     RecipePlayer.AddDefaultRecipe(MyBlockRecipe);
+}
+```
 
-Notice the structure of InventoryItem and Recipe objects above. Also note that the Recipe class constructor has many overloads for flexibility. The metadata reveals them for us:
+Notice the structure of `InventoryItem` and Recipe objects above. Also note that the Recipe class constructor has many overloads for flexibility. The metadata reveals them for us:
 
-    public Recipe(JSONNode node);
-    public Recipe(string name, InventoryItem requirement, List<InventoryItem> results, int defaultLimit = 2000000000, bool isOptional = false);
-    public Recipe(string name, List<InventoryItem> requirements, InventoryItem result, int defaultLimit = 2000000000, bool isOptional = false);
-    public Recipe(string name, InventoryItem requirement, InventoryItem result, int defaultLimit = 2000000000, bool isOptional = false);
-    public Recipe(string name, List<InventoryItem> requirements, List<InventoryItem> results, int defaultLimit = 2000000000, bool isOptional = false);
+```cs
+public Recipe(JSONNode node);
+public Recipe(string name, InventoryItem requirement, List<InventoryItem> results, int defaultLimit = 2000000000, bool isOptional = false);
+public Recipe(string name, List<InventoryItem> requirements, InventoryItem result, int defaultLimit = 2000000000, bool isOptional = false);
+public Recipe(string name, InventoryItem requirement, InventoryItem result, int defaultLimit = 2000000000, bool isOptional = false);
+public Recipe(string name, List<InventoryItem> requirements, List<InventoryItem> results, int defaultLimit = 2000000000, bool isOptional = false);
+```
 
 Also note the different types of recipes. 'Default' recipes can always be crafted. 'Optional' ones must be researched. As in:
 
-    RecipeStorage.AddOptionalLimitTypeRecipe("MyMods.ThisMod.MyBlock", MyBlockRecipe);
+```cs
+RecipeStorage.AddOptionalLimitTypeRecipe("MyMods.ThisMod.MyBlock", MyBlockRecipe);
+```
 
 So now our accumulated c# code is going to look something like this:
 
-    using Pipliz.JSON;
-    using System.Collections.Generic;
+```cs
+using Pipliz.JSON;
+using System.Collections.Generic;
 
-    namespace MyMods.ThisMod
+namespace MyMods.ThisMod
+{
+    /// <summary>
+    /// Execution entry points for our mod.
+    /// </summary>
+    [ModLoader.ModManager]
+    public static class Main
     {
-        /// <summary>
-        /// Execution entry points for our mod.
-        /// </summary>
-        [ModLoader.ModManager]
-        public static class Main
-        {
-            // Location of MOD .DLL file at runtime.
-            public static string MODPATH;
+        // Location of MOD .DLL file at runtime.
+        public static string MODPATH;
 
-            // BLOCKS
-            public static ItemTypesServer.ItemTypeRaw MyBlock;
+        // BLOCKS
+        public static ItemTypesServer.ItemTypeRaw MyBlock;
     
-            /// <summary>
-            /// OnAssemblyLoaded callback entrypoint. Used for mod configuration / setup.
-            /// </summary>
-            /// <param name="path">The starting point of our mod file structure.</param>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
-            public static void OnAssemblyLoaded(string path)
-            {
-                // Get a nicely formatted version of our mod directory.
-                MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
-            }
+        /// <summary>
+        /// OnAssemblyLoaded callback entrypoint. Used for mod configuration / setup.
+        /// </summary>
+        /// <param name="path">The starting point of our mod file structure.</param>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
+        public static void OnAssemblyLoaded(string path)
+        {
+            // Get a nicely formatted version of our mod directory.
+            MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
+        }
 
-            /// <summary>
-            /// The afterItemType callback entrypoint. Used for registering jobs and recipes.
-            /// </summary>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterItemTypesDefined,   "MyMods.ThisMod.AfterItemTypesDefined"),
-                ModLoader.ModCallbackProvidesFor("pipliz.apiprovider.jobs.resolvetypes")]
-            public static void AfterItemTypesDefined()
-            {
-                // Create a couple wooden planks.
-                InventoryItem MyBlockRequirements = new InventoryItem(BlockTypes.Builtin.BuiltinBlocks.Planks, 2);
-                // Create a recipe
-                Recipe MyBlockRecipe = new Recipe("MyMods.ThisMod.MyBlock", MyBlockRequirements, new InventoryItem(MyBlock.ItemIndex, 1), 100);
-                // Register the recipe
-                RecipeStorage.AddDefaultLimitTypeRecipe("MyMods.ThisMod.MyBlock", MyBlockRecipe);
-                // Make it craftable by the user
-                RecipePlayer.AddDefaultRecipe(MyBlockRecipe);
-            }
+        /// <summary>
+        /// The afterItemType callback entrypoint. Used for registering jobs and recipes.
+        /// </summary>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterItemTypesDefined,   "MyMods.ThisMod.AfterItemTypesDefined"),
+            ModLoader.ModCallbackProvidesFor("pipliz.apiprovider.jobs.resolvetypes")]
+        public static void AfterItemTypesDefined()
+        {
+            // Create a couple wooden planks.
+            InventoryItem MyBlockRequirements = new InventoryItem(BlockTypes.Builtin.BuiltinBlocks.Planks, 2);
+            // Create a recipe
+            Recipe MyBlockRecipe = new Recipe("MyMods.ThisMod.MyBlock", MyBlockRequirements, new InventoryItem(MyBlock.ItemIndex, 1), 100);
+            // Register the recipe
+            RecipeStorage.AddDefaultLimitTypeRecipe("MyMods.ThisMod.MyBlock", MyBlockRecipe);
+            // Make it craftable by the user
+            RecipePlayer.AddDefaultRecipe(MyBlockRecipe);
+        }
 
-            /// <summary>
-            /// afterAddingBaseTypes callback. Used for adding blocks.
-            /// </summary>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes,  "MyMods.ThisMod.AfterAddingBaseTypes")]
-            [ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")]
-            public static void afterAddingBaseTypes (Dictionary<string, ItemTypesServer.ItemTypeRaw> items)
-            {
-                // Create a node to store our block's data.
-                JSONNode MyBlockJSON = new JSONNode();
-                // Fill in some data.
-                MyBlockJSON.SetAs("isPlaceable", true);
-                MyBlockJSON.SetAs("isSolid", true);
-                MyBlockJSON.SetAs("sideall", "planks");
-                MyBlockJSON.SetAs("icon", MODPATH + "/icons/MyBlock.png");
-                MyBlockJSON.SetAs("sideall", "MyMods.ThisMod.MyBlockTexture");
-                // Assemble
-                MyBlock = new ItemTypesServer.ItemTypeRaw("MyMods.ThisMod.MyBlock", MyBlockJSON);
-                // Register
-                items.Add("MyMods.ThisMod.MyBlock", MyBlock);
-            }
+        /// <summary>
+        /// afterAddingBaseTypes callback. Used for adding blocks.
+        /// </summary>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterAddingBaseTypes,  "MyMods.ThisMod.AfterAddingBaseTypes")]
+        [ModLoader.ModCallbackDependsOn("pipliz.blocknpcs.addlittypes")]
+        public static void afterAddingBaseTypes (Dictionary<string, ItemTypesServer.ItemTypeRaw> items)
+        {
+            // Create a node to store our block's data.
+            JSONNode MyBlockJSON = new JSONNode();
+            // Fill in some data.
+            MyBlockJSON.SetAs("isPlaceable", true);
+            MyBlockJSON.SetAs("isSolid", true);
+            MyBlockJSON.SetAs("sideall", "planks");
+            MyBlockJSON.SetAs("icon", MODPATH + "/icons/MyBlock.png");
+            MyBlockJSON.SetAs("sideall", "MyMods.ThisMod.MyBlockTexture");
+            // Assemble
+            MyBlock = new ItemTypesServer.ItemTypeRaw("MyMods.ThisMod.MyBlock", MyBlockJSON);
+            // Register
+            items.Add("MyMods.ThisMod.MyBlock", MyBlock);
+        }
 
-            /// <summary>
-            /// AfterSelectedWorld callback entry point. Used for adding textures.
-            /// </summary>
-            [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterSelectedWorld, "MyMods.ThisMod.afterSelectedWorld"),
-                ModLoader.ModCallbackProvidesFor("pipliz.server.registertexturemappingtextures")]
-            public static void afterSelectedWorld()
-            {
-                // (Create a new textureMapping object.)
-                ItemTypesServer.TextureMapping MyBlockTexture = new ItemTypesServer.TextureMapping(new JSONNode());
-                // (Store the path of the texture to our JSON node.)
-                MyBlockTexture.AlbedoPath = MODPATH + "/textures/MyBlockAlbedo.png";
-                // (Associate the block with the texture we just stored.)
-                ItemTypesServer.SetTextureMapping("MyMods.ThisMod.MyBlockTexture", MyBlockTexture);
-            }
+        /// <summary>
+        /// AfterSelectedWorld callback entry point. Used for adding textures.
+        /// </summary>
+        [ModLoader.ModCallback(ModLoader.EModCallbackType.AfterSelectedWorld, "MyMods.ThisMod.afterSelectedWorld"),
+            ModLoader.ModCallbackProvidesFor("pipliz.server.registertexturemappingtextures")]
+        public static void afterSelectedWorld()
+        {
+            // (Create a new textureMapping object.)
+            ItemTypesServer.TextureMapping MyBlockTexture = new ItemTypesServer.TextureMapping(new JSONNode());
+            // (Store the path of the texture to our JSON node.)
+            MyBlockTexture.AlbedoPath = MODPATH + "/textures/MyBlockAlbedo.png";
+            // (Associate the block with the texture we just stored.)
+            ItemTypesServer.SetTextureMapping("MyMods.ThisMod.MyBlockTexture", MyBlockTexture);
         }
     }
+}
+```
 
 It's also worth noting that the blocks themselves have many more properties than the ones which we used. For example, note the following code:
 
-    MyBlockJSON.SetAs("sideall", "crate");
-    MyBlockJSON.SetAs("sidey+", "MyMods.ThisMod.MyBlockTexture");
+```cs
+MyBlockJSON.SetAs("sideall", "crate");
+MyBlockJSON.SetAs("sidey+", "MyMods.ThisMod.MyBlockTexture");
+```
 
 This code would result in a block that looked like an ordinary crate on all sides except the custom texture on its top. Blocks can also have meshes, and can be rotatable. However these topics are beyond the scope of this tutorial.
 
