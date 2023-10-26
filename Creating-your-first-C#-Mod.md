@@ -20,7 +20,7 @@ Go to `New Solution` -> Select `Class Library` in the `.Net/.Net Core` category 
 
 # Project Setup
 
-Add `Assembly-CSharp.dll` inside `colonyserver_Data` as a dependency, make sure to disable any copying functionality as you should not redistribute the game's assembly 
+Add `Assembly-CSharp.dll` inside `colonyserver_Data` as a dependency, make sure to disable any copying functionality to the dependency as you should not redistribute the game's assembly.
 
 # Your first script
 
