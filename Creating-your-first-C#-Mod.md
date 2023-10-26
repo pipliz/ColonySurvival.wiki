@@ -18,9 +18,13 @@ STUB install guide here
 
 Go to `New Solution` -> Select `Class Library` in the `.Net/.Net Core` category -> Make sure you target `netstandard 2.0/2.1`
 
+# Project Setup
+
+Add `Assembly-CSharp.dll` inside `colonyserver_Data` as a dependency, make sure to disable any copying functionality as you should not redistribute the game's assembly 
+
 # Your first script
 
-A simple starter script
+An example of your initial script.
 
 ```cs
 using System;
@@ -40,4 +44,18 @@ namespace MyMods.ThisMod
 }
 ```
 
+Now let's add some basic functionality using **Callbacks**! Simply add this inside the Main class and you can get the path where the DLL is located in.
 
+```cs
+    // Location of MOD .DLL file at runtime.
+    public static string MODPATH;
+
+    // ModLoader.ModCallback(Callback Type, This mod's ID)
+    [ModLoader.ModCallback(ModLoader.EModCallbackType.OnAssemblyLoaded, "MyMods.ThisMod.OnAssemblyLoaded")]
+    public static void OnAssemblyLoaded(string path)
+    {
+        MODPATH = System.IO.Path.GetDirectoryName(path).Replace("\\", "/");
+    }
+```
+
+**Callbacks** are a key feature if you want to hook or modify game data. You can use dnspy or your IDE's builtin decompiler to check which callbacks are available in `ModLoader.EModCallbackType`
