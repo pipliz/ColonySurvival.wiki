@@ -60,11 +60,12 @@ Now let's add some basic functionality using **Callbacks**! Simply add this insi
 
 ## Callbacks
 
-**Callbacks** are a key feature if you want to hook or modify game data. You can use dnspy or your IDE's builtin decompiler to check which callbacks are available in `ModLoader.EModCallbackType`
+**Callbacks** are a key feature if you want to hook or modify game data. You can use dnspy or your IDE's builtin decompiler to check which callbacks are available in `ModLoader.EModCallbackType`. You can also check in [the callback .md document!](https://github.com/pipliz/ColonySurvival/blob/master/gamedata/help/mod_callbacks.md)
 
 You need to use the `ModLoader.ModCallback(...)` attribute to mark your function as a callback
 
 You can order when your callback by using the attributes 
 - `ModLoader.ModCallbackDependsOn(...)` Waits for the targeted callback to finish
 - `ModLoader.ModCallbackProvidesFor(...)` Runs before the targeted callback run.
+
 
