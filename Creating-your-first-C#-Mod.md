@@ -22,6 +22,8 @@ Go to `New Solution` -> Select `Class Library` in the `.Net/.Net Core` category 
 
 Add `Assembly-CSharp.dll` inside `colonyserver_Data` as a dependency, make sure to disable any copying functionality to the dependency as you should not redistribute the game's assembly.
 
+Currently, only server-sided mods work
+
 # Your first script
 
 An example of your initial script.
