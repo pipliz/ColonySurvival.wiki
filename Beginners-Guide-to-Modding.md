@@ -6,9 +6,14 @@ Download [Visual Studio Here!](https://www.visualstudio.com/downloads/) You will
 When installing select the option of _Desktop Development in .NET_ (or similar, if you have questions, ask on the discord)
 
 ## Step 2: Create a Project
-Create a new project with the template of **Class Library (.NET Framework)** and the Framework of **.NET Framework 4.8** (It can be lesser)
+Create a new project with the template of **Class Library**:
 
-https://user-images.githubusercontent.com/2260108/219678957-a15a3784-8a2c-4a91-a032-77d32706a4d8.mp4
+![image](https://github.com/pipliz/ColonySurvival/assets/2260108/f30d234b-f13d-4135-afb2-99760387e3e9)
+
+and the Target Framework of **.NET Standard 2.1**:
+
+![image](https://github.com/pipliz/ColonySurvival/assets/2260108/bbb1d016-9609-465e-9290-e307542adbdb)
+
 
 ## Step 3: Add the required References
 
@@ -16,7 +21,7 @@ Right click on References and select Add Reference...
 
 ![Add Reference](https://user-images.githubusercontent.com/2260108/219679733-ff732e0d-b1c1-4654-a9b3-5aa011cd145f.png)
 
-In the new windows select Browse... (bottom right)
+In the new window select Browse... (bottom right)
 
 Navigate to the game folder in which the dll of the game are located:
 
